@@ -1,0 +1,64 @@
+/*
+ * cta.css · Llamado a la acción final con cuadrícula y oso rebotando.
+ */
+
+.cta {
+  background-color: var(--azul);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px);
+  background-size: 34px 34px;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cta h2 {
+  max-width: 18ch;
+}
+
+.cta .store {
+  background: #fff;
+  color: #17213A;
+  border-color: transparent;
+  box-shadow: 0 4px 0 rgba(10, 20, 48, .35);
+}
+
+.cta .store:hover {
+  background: var(--miel);
+  color: var(--on-miel);
+}
+
+.cta-bear {
+  width: 136px;
+  height: auto;
+  object-fit: contain;
+  animation: cta-bounce 2.2s cubic-bezier(.3, 1.4, .5, 1) infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes cta-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  10% {
+    transform: translateY(0) scale(1.08, .92);
+  }
+  35% {
+    transform: translateY(-22px) scale(.96, 1.05);
+  }
+  60% {
+    transform: translateY(0) scale(1.04, .96);
+  }
+  75% {
+    transform: none;
+  }
+}

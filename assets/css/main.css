@@ -1,0 +1,24 @@
+/*
+ * main.css · Punto de entrada del sistema de estilos de Grizzly.
+ * Orden en cascada: tokens -> base -> animaciones -> componentes -> secciones.
+ */
+
+@import url("./base/tokens.css?v=2.2");
+@import url("./base/reset.css?v=2.2");
+@import url("./base/animations.css?v=2.2");
+
+@import url("./components/buttons.css?v=2.2");
+@import url("./components/nav.css?v=2.2");
+@import url("./components/footer.css?v=2.2");
+
+@import url("./sections/hero.css?v=2.2");
+@import url("./sections/phone-preview.css?v=2.2");
+@import url("./sections/ticker.css?v=2.2");
+@import url("./sections/bento.css?v=2.2");
+@import url("./sections/flow.css?v=2.2");
+@import url("./sections/mascot.css?v=2.2");
+@import url("./sections/trust.css?v=2.2");
+@import url("./sections/plans.css?v=2.2");
+@import url("./sections/faq.css?v=2.2");
+@import url("./sections/contact.css?v=2.2");
+@import url("./sections/cta.css?v=2.3");

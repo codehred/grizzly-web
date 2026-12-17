@@ -1,0 +1,18 @@
+{
+  "name": "Grizzly: Aprende matemáticas jugando",
+  "short_name": "Grizzly",
+  "description": "App de matemáticas para primaria y secundaria básica, con niveles, vidas, monedas y un oso que acompaña.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#3B7BF6",
+  "icons": [
+    {
+      "src": "assets/images/cabeza_oso.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Protección y normalización de rutas (Cloudflare Pages / Netlify)
+
+# Rutas y directorios internos prohibidos -> 403 Forbidden
+/.*                     /403.html  403
+/_headers               /403.html  403
+/_redirects             /403.html  403
+/ARCHITECTURE.md        /403.html  403
+/assets                 /403.html  403
+/assets/                /403.html  403
+/assets/index.html      /403.html  403
+/assets/css/            /403.html  403
+/assets/css/index.html  /403.html  403
+/assets/css/base/       /403.html  403
+/assets/css/components/ /403.html  403
+/assets/css/sections/   /403.html  403
+/assets/css/pages/      /403.html  403
+/assets/js/             /403.html  403
+/assets/js/index.html   /403.html  403
+/assets/js/config/      /403.html  403
+/assets/js/core/        /403.html  403
+/assets/js/components/  /403.html  403
+/assets/js/pages/       /403.html  403
+/assets/images/         /403.html  403
+/assets/images/index.html /403.html 403
+
+# Redirecciones canónicas de rutas legales
+/terminos               /legal/terminos/index.html          301
+/terminos-y-condiciones /legal/terminos/index.html          301
+/privacidad             /legal/privacidad/index.html        301
+/politica-de-privacidad /legal/privacidad/index.html        301
+/aviso-legal            /legal/aviso-legal/index.html       301
+/cookies                /legal/cookies/index.html           301
+/proteccion-datos       /legal/proteccion-datos/index.html  301
+/privacidad-infantil    /legal/proteccion-datos/index.html  301
+
+# Cualquier ruta inexistente -> 404 Not Found
+/*                      /404.html  404

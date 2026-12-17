@@ -1,0 +1,116 @@
+/*
+ * animations.css · Reveal al hacer scroll, marcatexto y keyframes reutilizables.
+ */
+
+/* Reveal al hacer scroll */
+.rv {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-ready .rv {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity .7s ease-out,
+    transform .8s cubic-bezier(.2, .8, .2, 1),
+    filter .7s ease-out;
+  transition-delay: var(--d, 0s);
+}
+
+.motion-ready .rv.rv-left {
+  transform: translateX(-60px);
+}
+
+.motion-ready .rv.rv-right {
+  transform: translateX(60px);
+}
+
+.motion-ready .rv.rv-zoom {
+  transform: scale(.85);
+  filter: blur(4px);
+}
+
+.motion-ready .rv.rv-flip {
+  transform: perspective(800px) rotateX(25deg) translateY(30px);
+  transform-origin: 50% 100%;
+}
+
+.motion-ready .rv.in,
+.rv.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Marcatexto que se pinta al aparecer */
+.hl {
+  color: inherit;
+  background: linear-gradient(
+      transparent 58%,
+      color-mix(in srgb, var(--miel) 75%, transparent) 58%,
+      color-mix(in srgb, var(--miel) 75%, transparent) 92%,
+      transparent 92%
+    )
+    no-repeat 0 0 / 0% 100%;
+  transition: background-size .9s cubic-bezier(.2, .8, .2, 1) .35s;
+  padding: 0 .08em;
+}
+
+.in .hl,
+.hl.in {
+  background-size: 100% 100%;
+}
+
+.plan.pro .hl,
+.bx.dark .hl {
+  color: inherit;
+}
+
+/* Keyframes compartidos */
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bear-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes bear-pop {
+  0% {
+    transform: scale(.8) rotate(-8deg);
+  }
+  60% {
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

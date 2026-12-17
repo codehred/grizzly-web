@@ -1,0 +1,65 @@
+/*
+ * tokens.css · Variables de diseño, paleta de marca y temas (claro / oscuro).
+ */
+
+:root {
+  /* Paleta de marca */
+  --azul: #3B7BF6;
+  --azul-osc: #2A5FD0;
+  --profundo: #2A4B9B;
+  --cafe: #A66321;
+  --crema: #E5A971;
+  --miel: #FFD147;
+  --miel-osc: #E0AE1C;
+  --rojo: #EB4335;
+  --rojo-osc: #C73228;
+  --verde: #7CB342;
+  --verde-osc: #5E8F2E;
+
+  /* Superficies y tipografía */
+  --bg: #FFFFFF;
+  --soft: #F5F7FA;
+  --line: #E0E0E0;
+  --edge: #D5DCEA;
+  --ink: #17213A;
+  --muted: #566280;
+  --card: #FFFFFF;
+  --on-miel: #3A2A00;
+  --grid: rgba(59, 123, 246, .08);
+
+  /* Sombras */
+  --sh: 0 1px 2px rgba(23, 33, 58, .06), 0 12px 32px -12px rgba(42, 75, 155, .22);
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1428;
+    --soft: #111C38;
+    --line: #27355E;
+    --edge: #0A1124;
+    --ink: #F2F5FC;
+    --muted: #AEBAD8;
+    --card: #162247;
+    --grid: rgba(174, 186, 216, .07);
+    --sh: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -12px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0C1428;
+  --soft: #111C38;
+  --line: #27355E;
+  --edge: #0A1124;
+  --ink: #F2F5FC;
+  --muted: #AEBAD8;
+  --card: #162247;
+  --grid: rgba(174, 186, 216, .07);
+  --sh: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -12px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}

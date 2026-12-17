@@ -1,0 +1,46 @@
+# Sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+*~
+
+# Secretos y variables de entorno
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+secrets.*
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.bak
+*.orig
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Dependencias y cachés locales (si se agregaran en el futuro)
+node_modules/
+.cache/
+.parcel-cache/
+dist/
+build/
+coverage/

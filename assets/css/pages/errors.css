@@ -1,0 +1,150 @@
+/*
+ * pages/errors.css · Estilos de las páginas de error 403 y 404.
+ */
+
+.not-found {
+  position: relative;
+  overflow: hidden;
+  min-height: 82vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: clamp(7rem, 12vw, 9rem) 0 4.5rem;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.not-found .wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nf-card {
+  position: relative;
+  overflow: hidden;
+  width: min(680px, 100%);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 1.4rem;
+  padding: clamp(2rem, 5vw, 3.2rem) clamp(1.4rem, 4vw, 2.6rem);
+  box-shadow: 0 8px 0 var(--edge);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nf-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--azul) 0 33.3%, var(--miel) 33.3% 66.6%, var(--rojo) 66.6% 100%);
+}
+
+.nf-card-403::before {
+  background: linear-gradient(90deg, var(--cafe) 0 33.3%, var(--miel) 33.3% 66.6%, var(--rojo) 66.6% 100%);
+}
+
+.nf-bear-wrap {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  background-image: radial-gradient(var(--grid) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  border: 2px solid var(--line);
+  box-shadow: 0 5px 0 var(--edge);
+  margin-bottom: .2rem;
+}
+
+.nf-bear-wrap .legal-bear {
+  width: 102px;
+  height: auto;
+}
+
+.nf-tiles {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  justify-content: center;
+  margin: .2rem 0;
+}
+
+.nf-tiles span {
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 14vw, 84px);
+  height: clamp(66px, 16vw, 92px);
+  border-radius: 1rem;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  border: 2px solid transparent;
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.nf-tiles span:nth-child(1) {
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--azul-osc);
+  transform: rotate(-4deg);
+}
+
+.nf-tiles-403 span:nth-child(1) {
+  background: var(--cafe);
+  color: #fff;
+  box-shadow: 0 6px 0 #7A4716;
+}
+
+.nf-tiles span:nth-child(2) {
+  background: var(--miel);
+  color: var(--on-miel);
+  box-shadow: 0 6px 0 var(--miel-osc);
+  transform: translateY(-6px) rotate(2deg);
+}
+
+.nf-tiles span:nth-child(3) {
+  background: var(--rojo);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--rojo-osc);
+  transform: rotate(4deg);
+}
+
+.nf-tiles span:hover {
+  transform: translateY(-10px) scale(1.06);
+}
+
+.not-found h1 {
+  font-size: clamp(1.85rem, 4.4vw, 2.7rem);
+  line-height: 1.12;
+  max-width: 20ch;
+  margin: .2rem 0 0;
+}
+
+.not-found .lead {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1.1rem;
+}
+
+.not-found .legal-actions {
+  justify-content: center;
+  margin-top: .8rem;
+}
+
+.nf-note {
+  margin: .4rem 0 0;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--muted);
+}

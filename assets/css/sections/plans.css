@@ -1,0 +1,151 @@
+/*
+ * plans.css · Selector mensual/anual y tarjetas de planes (Gratis / Grizzly Pro).
+ */
+
+.sw {
+  display: inline-flex;
+  background: var(--soft);
+  border: 2px solid var(--line);
+  border-radius: .75rem;
+  padding: 4px;
+  margin-bottom: 2rem;
+}
+
+.sw button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 700 1rem "Nunito", sans-serif;
+  padding: .5rem 1.3rem;
+  border-radius: .55rem;
+  cursor: pointer;
+  transition: background .15s ease-out, color .15s ease-out;
+}
+
+.sw button[aria-pressed="true"] {
+  background: var(--azul);
+  color: #fff;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  max-width: 860px;
+}
+
+.plan {
+  border-radius: 1.1rem;
+  padding: 2rem;
+  border: 2px solid var(--line);
+  box-shadow: 0 6px 0 var(--edge);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+}
+
+.motion-ready .plan.rv {
+  transition:
+    opacity .7s ease-out,
+    transform .7s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .35s ease;
+  transition-delay: var(--d, 0s);
+}
+
+.plan:hover,
+.motion-ready .plan.rv.in:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 0 var(--edge);
+}
+
+.plan.pro {
+  background: var(--profundo);
+  color: #fff;
+  border-color: var(--profundo);
+  box-shadow: 0 6px 0 #1B3270;
+}
+
+.plan.pro:hover,
+.motion-ready .plan.pro.rv.in:hover {
+  box-shadow: 0 12px 0 #1B3270;
+}
+
+.plan.pro li::marker {
+  color: var(--miel);
+}
+
+.price {
+  font: 700 3.2rem "Nunito", sans-serif;
+  line-height: 1.1;
+  transition: opacity .2s;
+}
+
+.price span {
+  display: inline-block;
+}
+
+.price .flip {
+  animation: price-flip .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes price-flip {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) rotateX(70deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.price small {
+  font: 700 1rem "Nunito", sans-serif;
+  opacity: .8;
+}
+
+.badge {
+  align-self: flex-start;
+  background: var(--miel);
+  color: var(--on-miel);
+  border-radius: .4rem;
+  box-shadow: 2px 2px 0 var(--miel-osc);
+  padding: .15rem .8rem;
+  font-weight: 800;
+  font-size: .85rem;
+  animation: badge-wiggle 3s ease-in-out infinite;
+}
+
+@keyframes badge-wiggle {
+  0%,
+  85%,
+  100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(-6deg);
+  }
+  95% {
+    transform: rotate(5deg);
+  }
+}
+
+.plan ul {
+  padding-left: 1.2rem;
+  flex: 1;
+  margin: .4rem 0 1.2rem;
+}
+
+.fine {
+  font-size: .9rem;
+  color: var(--muted);
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 760px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}

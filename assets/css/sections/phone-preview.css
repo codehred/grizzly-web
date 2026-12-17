@@ -1,0 +1,270 @@
+/*
+ * phone-preview.css · Vista previa interactiva de la app dentro del teléfono.
+ */
+
+.phone {
+  width: min(320px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 9 / 18;
+  background: #14224A;
+  border-radius: 44px;
+  padding: 11px;
+  box-shadow: 12px 14px 0 color-mix(in srgb, var(--azul) 22%, transparent);
+  position: relative;
+}
+
+.screen {
+  height: 100%;
+  border-radius: 34px;
+  background: var(--soft);
+  overflow: hidden;
+  position: relative;
+  color: var(--ink);
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  border-radius: 99px;
+  background: #14224A;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* Skeleton inicial */
+.preview-skeleton {
+  position: absolute;
+  inset: 0;
+  padding: 44px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skeleton-top span,
+.skeleton-line,
+.skeleton-options i,
+.skeleton-feedback {
+  display: block;
+  height: 12px;
+  border-radius: .25rem;
+  background: var(--line);
+}
+
+.skeleton-top span {
+  width: 76px;
+}
+
+.skeleton-top i {
+  height: 10px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.skeleton-line {
+  width: 82%;
+  height: 18px;
+}
+
+.skeleton-visual {
+  flex: 1;
+  border-radius: .75rem;
+  background: var(--card);
+}
+
+.skeleton-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.skeleton-options i {
+  height: 38px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.skeleton-feedback {
+  height: 48px;
+  background: var(--card);
+}
+
+/* Diapositivas de retos */
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 44px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity .3s ease-out, transform .3s ease-out;
+  pointer-events: none;
+}
+
+.slide.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.sl-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track {
+  flex: 1;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--verde);
+  border-radius: 99px;
+  transition: width 5s linear;
+}
+
+.slide.on .track i {
+  width: 100%;
+}
+
+.hrt {
+  display: flex;
+  gap: 2px;
+}
+
+.hrt svg {
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.hrt svg.lost {
+  opacity: .22;
+  transform: scale(.78);
+}
+
+.q {
+  font: 700 1.15rem/1.25 "Nunito", sans-serif;
+}
+
+.vis {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  font: 800 2.6rem "Nunito", sans-serif;
+  color: var(--profundo);
+}
+
+[data-theme="dark"] .vis,
+:root:not([data-theme="light"]) .vis {
+  color: var(--ink);
+}
+
+.fraction-visual {
+  transform: rotate(-90deg);
+}
+
+.ans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ans button,
+.ans span {
+  padding: .6rem 0;
+  text-align: center;
+  border-radius: .6rem;
+  background: var(--card);
+  color: var(--ink);
+  font: 800 1.12rem "Nunito", sans-serif;
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--edge);
+  cursor: pointer;
+  transition: background .2s ease-out, transform .18s ease-out, border-color .2s ease-out;
+}
+
+.ans button:hover:not(:disabled) {
+  border-color: var(--azul);
+  transform: translateY(-2px);
+}
+
+.ans button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ans button.wrong {
+  background: color-mix(in srgb, var(--rojo) 14%, var(--card));
+  border-color: var(--rojo);
+  color: var(--rojo-osc);
+  animation: ans-shake .35s ease;
+}
+
+@keyframes ans-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.slide.solved .ans button.r,
+.slide.solved .ans span.r {
+  background: var(--verde);
+  border-color: var(--verde-osc);
+  box-shadow: 0 3px 0 var(--verde-osc);
+  color: #10250A;
+  transform: scale(1.06);
+}
+
+.say {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+.slide.solved .say,
+.slide.retry .say {
+  opacity: 1;
+}
+
+.say svg,
+.say img {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  object-fit: contain;
+}
+
+.say p {
+  margin: 0;
+  font: 700 .85rem/1.3 "Nunito", sans-serif;
+  background: var(--card);
+  padding: .5rem .7rem;
+  border-radius: 12px;
+}

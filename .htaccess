@@ -1,0 +1,53 @@
+# Protección de rutas, rendimiento y tipos MIME para Apache / XAMPP
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/javascript .js .mjs
+</IfModule>
+
+# En local bajo /web/. Al subir al dominio raíz (/), cambia /web/403.html y /web/404.html por /403.html y /404.html
+ErrorDocument 403 /web/403.html
+ErrorDocument 404 /web/404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Permite que 403.html y 404.html carguen CSS, JS e imágenes aunque se muestren en rutas anidadas
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^.+/(assets/(?:css|js|images)/.+)$ $1 [L]
+
+  # 2) Rutas y directorios internos prohibidos -> 403 Forbidden
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^(_headers|_redirects|ARCHITECTURE\.md)$ - [F,L]
+  RewriteRule ^assets(?:/(?:css|js|images)(?:/(?:base|components|sections|pages|config|core))?)?/?$ - [F,L]
+  RewriteRule ^assets/(?:(?:css|js|images)/)?index\.html$ - [F,L]
+
+  # 3) Redirecciones canónicas de rutas legales
+  RewriteRule ^terminos/?$ legal/terminos/index.html [R=301,L]
+  RewriteRule ^terminos-y-condiciones/?$ legal/terminos/index.html [R=301,L]
+  RewriteRule ^privacidad/?$ legal/privacidad/index.html [R=301,L]
+  RewriteRule ^politica-de-privacidad/?$ legal/privacidad/index.html [R=301,L]
+  RewriteRule ^aviso-legal/?$ legal/aviso-legal/index.html [R=301,L]
+  RewriteRule ^cookies/?$ legal/cookies/index.html [R=301,L]
+  RewriteRule ^proteccion-datos/?$ legal/proteccion-datos/index.html [R=301,L]
+  RewriteRule ^privacidad-infantil/?$ legal/proteccion-datos/index.html [R=301,L]
+
+  # 4) Cualquier ruta inexistente -> 404 Not Found
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/manifest+json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+</IfModule>

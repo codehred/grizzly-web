@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /legal/
+Disallow: /assets/
+Disallow: /403.html
+Disallow: /404.html
+Disallow: /ARCHITECTURE.md
+
+Sitemap: /sitemap.xml

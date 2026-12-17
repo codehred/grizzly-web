@@ -1,0 +1,557 @@
+/*
+ * bento.css · Cuadrícula de materias y demostraciones animadas.
+ */
+
+.head {
+  max-width: 720px;
+  margin-bottom: 3rem;
+}
+
+.head .lead {
+  margin-top: 1rem;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+
+.bx {
+  grid-column: span 2;
+  position: relative;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 6px 0 var(--edge);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+}
+
+.motion-ready .bx.rv {
+  transition:
+    opacity .7s ease-out,
+    transform .7s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .35s ease,
+    filter .7s ease-out;
+  transition-delay: var(--d, 0s);
+}
+
+.bx::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--azul);
+}
+
+.bento .bx:nth-child(2)::before { background: var(--rojo); }
+.bento .bx:nth-child(3)::before { background: var(--verde); }
+.bento .bx:nth-child(4)::before { background: var(--cafe); }
+.bento .bx:nth-child(5)::before { background: var(--miel); }
+
+.bx:hover,
+.motion-ready .bx.rv.in:hover {
+  transform: translateY(-8px) rotate(-.5deg);
+  box-shadow: 0 12px 0 var(--edge);
+}
+
+.bx .demo > * {
+  transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.bx:hover .demo > * {
+  transform: scale(1.06);
+}
+
+.bx.w2 { grid-column: span 2; }
+.bx.w3 { grid-column: span 3; }
+.bx.w4 { grid-column: span 4; }
+
+.bx.dark {
+  background: var(--profundo);
+  color: #fff;
+  border-color: var(--profundo);
+  box-shadow: 0 6px 0 #1B3270;
+}
+
+.bx.dark:hover,
+.motion-ready .bx.dark.rv.in:hover {
+  box-shadow: 0 12px 0 #1B3270;
+}
+
+.bx.dark p {
+  color: #DCE6FB;
+}
+
+.bx p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.demo {
+  flex: 0 0 auto;
+  height: 152px;
+  display: grid;
+  place-items: center;
+  border-radius: .75rem;
+  background-color: var(--soft);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  font: 700 2rem "Nunito", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.bx.dark .demo {
+  background-color: rgba(255, 255, 255, .08);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+}
+
+/* 1. Aritmética básica: conteo visual 3 + 2 = 5 */
+.arith-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+.arith-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arith-group i {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18);
+  opacity: 0;
+  transform: scale(0);
+}
+
+.arith-a i { background: var(--rojo); }
+.arith-b i { background: var(--miel); }
+
+.arith-op {
+  font: 800 1.55rem/1 "Nunito", sans-serif;
+  color: var(--muted);
+  opacity: 0;
+  transform: scale(0);
+}
+
+.arith-res {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: .65rem;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--azul-osc);
+  font: 800 1.4rem/1 "Nunito", sans-serif;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.in .arith-a i:nth-child(1) { animation: arith-dot-1 5s ease-in-out infinite; }
+.in .arith-a i:nth-child(2) { animation: arith-dot-2 5s ease-in-out infinite; }
+.in .arith-a i:nth-child(3) { animation: arith-dot-3 5s ease-in-out infinite; }
+.in .arith-plus             { animation: arith-plus-in 5s ease-in-out infinite; }
+.in .arith-b i:nth-child(1) { animation: arith-dot-4 5s ease-in-out infinite; }
+.in .arith-b i:nth-child(2) { animation: arith-dot-5 5s ease-in-out infinite; }
+.in .arith-eq               { animation: arith-eq-in 5s ease-in-out infinite; }
+.in .arith-res              { animation: arith-res-in 5s ease-in-out infinite; }
+
+@keyframes arith-dot-1 {
+  0%, 3% { opacity: 0; transform: scale(0) translateY(8px); }
+  9% { opacity: 1; transform: scale(1.18) translateY(-3px); }
+  13%, 84% { opacity: 1; transform: scale(1) translateY(0); }
+  92%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+}
+@keyframes arith-dot-2 {
+  0%, 9% { opacity: 0; transform: scale(0) translateY(8px); }
+  15% { opacity: 1; transform: scale(1.18) translateY(-3px); }
+  19%, 84% { opacity: 1; transform: scale(1) translateY(0); }
+  92%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+}
+@keyframes arith-dot-3 {
+  0%, 15% { opacity: 0; transform: scale(0) translateY(8px); }
+  21% { opacity: 1; transform: scale(1.18) translateY(-3px); }
+  25%, 84% { opacity: 1; transform: scale(1) translateY(0); }
+  92%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+}
+@keyframes arith-plus-in {
+  0%, 21% { opacity: 0; transform: scale(0); }
+  27% { opacity: 1; transform: scale(1.2); }
+  31%, 84% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes arith-dot-4 {
+  0%, 27% { opacity: 0; transform: scale(0) translateY(8px); }
+  33% { opacity: 1; transform: scale(1.18) translateY(-3px); }
+  37%, 84% { opacity: 1; transform: scale(1) translateY(0); }
+  92%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+}
+@keyframes arith-dot-5 {
+  0%, 33% { opacity: 0; transform: scale(0) translateY(8px); }
+  39% { opacity: 1; transform: scale(1.18) translateY(-3px); }
+  43%, 84% { opacity: 1; transform: scale(1) translateY(0); }
+  92%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+}
+@keyframes arith-eq-in {
+  0%, 40% { opacity: 0; transform: scale(0); }
+  46% { opacity: 1; transform: scale(1.15); }
+  50%, 84% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes arith-res-in {
+  0%, 46% { opacity: 0; transform: scale(0) rotate(-10deg); }
+  53% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  58%, 84% { opacity: 1; transform: scale(1) rotate(0); }
+  92%, 100% { opacity: 0; transform: scale(0) rotate(0); }
+}
+
+/* 2. Fracciones: ícono y animación de pizza */
+.pizza-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.pizza-svg {
+  width: 132px;
+  height: 114px;
+  overflow: visible;
+}
+
+.pizza-slice {
+  transform-origin: 66px 64px;
+  transition: transform .4s ease;
+}
+
+.in .pizza-slice {
+  animation: pizza-pull 4.2s ease-in-out infinite;
+}
+
+.pizza-frac {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 5px 10px;
+  border-radius: .65rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--edge);
+  color: var(--rojo);
+  font: 800 1.15rem/1.05 "Nunito", sans-serif;
+}
+
+.pizza-frac i {
+  display: block;
+  width: 18px;
+  height: 2.5px;
+  margin: 3px 0;
+  border-radius: 2px;
+  background: var(--rojo);
+}
+
+.in .pizza-frac {
+  animation: pizza-badge 4.2s ease-in-out infinite;
+}
+
+@keyframes pizza-pull {
+  0%, 16% { transform: translate(0, 0) rotate(0deg); }
+  32%, 68% { transform: translate(11px, -9px) rotate(5deg); }
+  84%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes pizza-badge {
+  0%, 16% { transform: scale(.94); opacity: .65; }
+  32%, 68% { transform: scale(1.06); opacity: 1; }
+  84%, 100% { transform: scale(.94); opacity: .65; }
+}
+
+/* 3. Valor posicional: barras y valores animados */
+.pv {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.pv-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pv-bar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: .6rem;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .18);
+  font: 800 1.45rem/1 "Nunito", sans-serif;
+  height: 0;
+  transition: height .35s ease-out;
+}
+
+.in .pv-c .pv-bar {
+  height: 88px;
+  animation: pv-hop-1 4.8s ease-in-out infinite;
+}
+
+.in .pv-d .pv-bar {
+  height: 64px;
+  transition-delay: .12s;
+  background: var(--profundo);
+  animation: pv-hop-2 4.8s ease-in-out infinite;
+}
+
+.in .pv-u .pv-bar {
+  height: 42px;
+  transition-delay: .24s;
+  background: var(--miel);
+  color: var(--on-miel);
+  animation: pv-hop-3 4.8s ease-in-out infinite;
+}
+
+.pv-val {
+  font: 800 .78rem/1 "Nunito", sans-serif;
+  padding: 3px 7px;
+  border-radius: .4rem;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  opacity: .55;
+  transform: scale(.92);
+}
+
+.in .pv-c .pv-val { animation: pv-val-1 4.8s ease-in-out infinite; }
+.in .pv-d .pv-val { animation: pv-val-2 4.8s ease-in-out infinite; }
+.in .pv-u .pv-val { animation: pv-val-3 4.8s ease-in-out infinite; }
+
+@keyframes pv-hop-1 {
+  0%, 8%, 34%, 100% { transform: translateY(0) scale(1); }
+  18%, 26% { transform: translateY(-7px) scale(1.07); }
+}
+@keyframes pv-hop-2 {
+  0%, 34%, 60%, 100% { transform: translateY(0) scale(1); }
+  44%, 52% { transform: translateY(-7px) scale(1.07); }
+}
+@keyframes pv-hop-3 {
+  0%, 60%, 86%, 100% { transform: translateY(0) scale(1); }
+  70%, 78% { transform: translateY(-7px) scale(1.07); }
+}
+@keyframes pv-val-1 {
+  0%, 8%, 34%, 100% { opacity: .55; transform: scale(.92); color: var(--muted); border-color: var(--line); }
+  18%, 26% { opacity: 1; transform: scale(1.1); color: var(--azul); border-color: var(--azul); }
+}
+@keyframes pv-val-2 {
+  0%, 34%, 60%, 100% { opacity: .55; transform: scale(.92); color: var(--muted); border-color: var(--line); }
+  44%, 52% { opacity: 1; transform: scale(1.1); color: var(--profundo); border-color: var(--profundo); }
+}
+@keyframes pv-val-3 {
+  0%, 60%, 86%, 100% { opacity: .55; transform: scale(.92); color: var(--muted); border-color: var(--line); }
+  70%, 78% { opacity: 1; transform: scale(1.1); color: var(--cafe); border-color: var(--miel-osc); }
+}
+
+/* 4. Números romanos: XIV -> = 14 */
+.rom-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rom-letters {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font: 800 2.75rem/1 "Nunito", sans-serif;
+  letter-spacing: .04em;
+  color: var(--profundo);
+}
+
+[data-theme="dark"] .rom-letters {
+  color: var(--ink);
+}
+
+.rom-letters span {
+  display: inline-block;
+}
+
+.in .rom-letters span:nth-child(1) { animation: rom-wave-1 4.4s ease-in-out infinite; }
+.in .rom-letters span:nth-child(2) { animation: rom-wave-2 4.4s ease-in-out infinite; }
+.in .rom-letters span:nth-child(3) { animation: rom-wave-3 4.4s ease-in-out infinite; }
+
+.rom-eq {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: .55rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--edge);
+  color: var(--cafe);
+  font: 800 1.05rem/1 "Nunito", sans-serif;
+  opacity: .35;
+  transform: translateY(4px) scale(.9);
+}
+
+.in .rom-eq {
+  animation: rom-eq-pop 4.4s ease-in-out infinite;
+}
+
+@keyframes rom-wave-1 {
+  0%, 6%, 30%, 100% { transform: translateY(0) scale(1); color: var(--profundo); }
+  14%, 22% { transform: translateY(-7px) scale(1.1); color: var(--cafe); }
+}
+@keyframes rom-wave-2 {
+  0%, 16%, 40%, 100% { transform: translateY(0) scale(1); color: var(--profundo); }
+  24%, 32% { transform: translateY(-7px) scale(1.1); color: var(--cafe); }
+}
+@keyframes rom-wave-3 {
+  0%, 26%, 50%, 100% { transform: translateY(0) scale(1); color: var(--profundo); }
+  34%, 42% { transform: translateY(-7px) scale(1.1); color: var(--cafe); }
+}
+@keyframes rom-eq-pop {
+  0%, 34% { opacity: .35; transform: translateY(4px) scale(.9); }
+  46%, 78% { opacity: 1; transform: translateY(0) scale(1.06); border-color: var(--cafe); }
+  90%, 100% { opacity: .35; transform: translateY(4px) scale(.9); }
+}
+
+/* 5. Tu dominio: aro de progreso 75% */
+.ring-75 {
+  --p: 75;
+}
+
+.rings {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ring {
+  position: relative;
+  width: 96px;
+  text-align: center;
+  font: 700 .85rem "Nunito", sans-serif;
+}
+
+.ring svg {
+  width: 96px;
+  height: 96px;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.ring .t {
+  stroke: rgba(255, 255, 255, .18);
+}
+
+.ring .v {
+  stroke: var(--miel);
+  stroke-dasharray: 0 264;
+}
+
+.in .ring .v {
+  animation: ring-fill 4.6s cubic-bezier(.25, .8, .25, 1) infinite;
+}
+
+.ring b {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  font: 800 1.3rem "Nunito", sans-serif;
+}
+
+.in .ring b {
+  animation: ring-num 4.6s ease-in-out infinite;
+}
+
+.ring-star {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  color: var(--miel);
+  font-size: 1.15rem;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0) rotate(-30deg);
+  pointer-events: none;
+}
+
+.in .ring-star {
+  animation: ring-star-pop 4.6s ease-in-out infinite;
+}
+
+@keyframes ring-fill {
+  0%, 8% { stroke-dasharray: 0 264; }
+  44%, 78% { stroke-dasharray: 198 264; }
+  92%, 100% { stroke-dasharray: 0 264; }
+}
+@keyframes ring-num {
+  0%, 38% { transform: scale(.92); opacity: .75; }
+  48%, 76% { transform: scale(1.08); opacity: 1; }
+  90%, 100% { transform: scale(.92); opacity: .75; }
+}
+@keyframes ring-star-pop {
+  0%, 40% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(12deg); }
+  60%, 74% { opacity: 1; transform: scale(1) rotate(0deg); }
+  84%, 100% { opacity: 0; transform: scale(0) rotate(25deg); }
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .bx,
+  .bx.w2,
+  .bx.w3,
+  .bx.w4 {
+    grid-column: span 3;
+  }
+
+  .bento .bx:last-child {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 620px) {
+  .bx,
+  .bx.w2,
+  .bx.w3,
+  .bx.w4,
+  .bento .bx:last-child {
+    grid-column: span 6;
+  }
+}

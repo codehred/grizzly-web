@@ -1,0 +1,83 @@
+/*
+ * trust.css · Franja de confianza "Pensada para familias y escuelas".
+ */
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.trust-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 6px 0 var(--edge);
+  padding: 1.4rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
+}
+
+.trust-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--azul);
+}
+
+.trust-card:nth-child(2)::before { background: var(--verde); }
+.trust-card:nth-child(3)::before { background: var(--miel); }
+.trust-card:nth-child(4)::before { background: var(--cafe); }
+
+.trust-card:hover,
+.motion-ready .trust-card.rv.in:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 11px 0 var(--edge);
+}
+
+.trust-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: .75rem;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border: 2px solid var(--line);
+  color: var(--azul);
+  font-size: 1.35rem;
+  margin-bottom: .2rem;
+}
+
+.trust-card:nth-child(2) .trust-ico { color: var(--verde-osc); }
+.trust-card:nth-child(3) .trust-ico { color: var(--cafe); }
+.trust-card:nth-child(4) .trust-ico { color: var(--profundo); }
+
+.trust-card h3 {
+  font-size: 1.12rem;
+}
+
+.trust-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+}
